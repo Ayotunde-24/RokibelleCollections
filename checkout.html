@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="Checkout - Rokibelle Collections" />
+
+    <title>Checkout | Rokibelle Collections</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- =========================================
+         ANNOUNCEMENT
+    ========================================== -->
+
+    <div class="announcement-bar">
+      <span>✦</span>
+
+      <p data-store-announcement hidden></p>
+
+      <span>✦</span>
+    </div>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+          <span>ROKIBELLE</span>
+
+          <small>COLLECTIONS</small>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html"> Home </a>
+
+          <a href="shop.html"> Shop </a>
+
+          <a href="shop.html?category=jewelry"> Jewelry </a>
+
+          <a href="shop.html?category=beauty"> Beauty </a>
+
+          <a href="shop.html?category=fragrance"> Fragrance </a>
+
+          <a href="shop.html?category=accessories"> Accessories </a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            class="nav-icon search-trigger"
+            type="button"
+            aria-label="Search"
+          >
+            <span class="icon-search"></span>
+          </button>
+
+          <!-- Keep your existing wishlist setup -->
+          <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+            <span class="icon-heart"></span>
+          </a>
+
+          <button
+            class="nav-icon account-trigger"
+            type="button"
+            aria-label="Account"
+          >
+            <span class="icon-user"></span>
+          </button>
+
+          <button
+            class="nav-icon cart-trigger"
+            type="button"
+            aria-label="Shopping cart"
+          >
+            <span class="icon-bag"></span>
+
+            <span class="cart-count"> 0 </span>
+          </button>
+
+          <button
+            class="mobile-menu-button"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-navigation">
+        <a href="index.html"> Home </a>
+
+        <a href="shop.html"> Shop </a>
+
+        <a href="shop.html?category=jewelry"> Jewelry </a>
+
+        <a href="shop.html?category=beauty"> Beauty </a>
+
+        <a href="shop.html?category=fragrance"> Fragrance </a>
+
+        <a href="shop.html?category=accessories"> Accessories </a>
+
+        <div class="mobile-navigation-divider"></div>
+
+        <a href="#"> Contact </a>
+
+        <a href="#"> WhatsApp </a>
+      </div>
+    </header>
+
+    <!-- =========================================
+         CHECKOUT
+    ========================================== -->
+
+    <main>
+      <section class="checkout-page">
+        <div class="checkout-heading">
+          <p class="section-eyebrow">ROKIBELLE COLLECTIONS</p>
+
+          <h1>Checkout</h1>
+
+          <p>Complete your details below to place your order.</p>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- =================================
+                     CUSTOMER INFORMATION
+                ================================= -->
+
+          <div class="checkout-form-area">
+            <form id="checkout-form">
+              <!-- Contact -->
+
+              <div class="checkout-section">
+                <div class="checkout-section-heading">
+                  <span>01</span>
+
+                  <h2>Contact Information</h2>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="full-name"> Full Name </label>
+
+                    <input
+                      type="text"
+                      id="full-name"
+                      name="full_name"
+                      placeholder="Your full name"
+                      required
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="phone"> Phone Number </label>
+
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      placeholder="080XXXXXXXX"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      minlength="10"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="email"> Email Address </label>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- Delivery -->
+
+              <div class="checkout-section">
+                <div class="checkout-section-heading">
+                  <span>02</span>
+
+                  <h2>Delivery Information</h2>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="state"> State </label>
+
+                    <select id="state" name="state" required>
+                      <option value="">Select state</option>
+                    </select>
+                    <small id="delivery-state-message" aria-live="polite"></small>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="city"> City </label>
+
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      placeholder="City"
+                      autocomplete="address-level2"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="address"> Delivery Address </label>
+
+                  <textarea
+                    id="address"
+                    name="address"
+                    rows="4"
+                    placeholder="Enter your complete delivery address"
+                    autocomplete="street-address"
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="delivery-note">
+                    Delivery Note
+                    <span>(Optional)</span>
+                  </label>
+
+                  <textarea
+                    id="delivery-note"
+                    name="delivery_note"
+                    rows="3"
+                    placeholder="Any additional delivery information..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Payment -->
+
+              <div class="checkout-section">
+                <div class="checkout-section-heading">
+                  <span>03</span>
+
+                  <h2>Payment Method</h2>
+                </div>
+
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input
+                      type="radio"
+                      name="payment_method"
+                      value="online"
+                      checked
+                    />
+
+                    <span class="payment-option-content">
+                      <strong> Pay Online </strong>
+
+                      <small> Pay securely online. </small>
+                    </span>
+                  </label>
+
+                  <label class="payment-option">
+                    <input
+                      type="radio"
+                      name="payment_method"
+                      value="whatsapp"
+                    />
+
+                    <span class="payment-option-content">
+                      <strong> Order via WhatsApp </strong>
+
+                      <small> Confirm your order through WhatsApp. </small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div
+                class="checkout-message"
+                id="checkout-message"
+                aria-live="polite"
+              ></div>
+
+              <button type="submit" class="place-order-button">
+                PLACE ORDER
+              </button>
+            </form>
+          </div>
+
+          <!-- =================================
+                     ORDER SUMMARY
+                ================================= -->
+
+          <aside class="checkout-summary">
+            <div class="checkout-summary-inner">
+              <div class="checkout-summary-heading">
+                <p>YOUR ORDER</p>
+
+                <h2>Order Summary</h2>
+              </div>
+
+              <div id="checkout-items" class="checkout-items">
+                <!-- JavaScript inserts items -->
+              </div>
+
+              <div class="checkout-summary-line">
+                <span> Subtotal </span>
+
+                <strong id="checkout-subtotal"> ₦0 </strong>
+              </div>
+
+              <div class="checkout-summary-line">
+                <span> Delivery </span>
+
+                <strong id="checkout-delivery"> Calculated later </strong>
+              </div>
+
+              <div class="checkout-summary-total">
+                <span> Total </span>
+
+                <strong id="checkout-total"> ₦0 </strong>
+              </div>
+
+              <div class="checkout-secure">
+                <span>✦</span>
+
+                <p>Your order information is handled securely.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================
+         SEARCH OVERLAY
+    ========================================== -->
+
+    <div class="search-overlay" aria-hidden="true">
+      <div class="search-overlay-inner">
+        <div class="search-overlay-header">
+          <p>Search Rokibelle</p>
+
+          <button class="search-close" type="button" aria-label="Close search">
+            ×
+          </button>
+        </div>
+
+        <form class="search-form">
+          <input
+            type="search"
+            placeholder="Search jewelry, fragrance, beauty..."
+            aria-label="Search products"
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+
+    <script>
+      /* =========================================
+   ROKIBELLE CHECKOUT
+========================================= */
+
+      /* =========================================
+   ELEMENTS
+========================================= */
+
+      const checkoutItems = document.querySelector("#checkout-items");
+
+      const checkoutSubtotal = document.querySelector("#checkout-subtotal");
+
+      const checkoutDelivery = document.querySelector("#checkout-delivery");
+
+      const checkoutTotal = document.querySelector("#checkout-total");
+
+      const checkoutForm = document.querySelector("#checkout-form");
+
+      const checkoutMessage = document.querySelector("#checkout-message");
+      const checkoutSubmitButton = checkoutForm?.querySelector(
+        'button[type="submit"]',
+      );
+      let checkoutDeliveryZones = [];
+      let checkoutFreeDeliveryThreshold = 0;
+      let checkoutDeliveryConfigLoaded = false;
+
+      /* =========================================
+   GET CART
+========================================= */
+
+      function getCheckoutCart() {
+        return JSON.parse(localStorage.getItem("rokibelleCart")) || [];
+      }
+
+      /* =========================================
+   FORMAT NAIRA
+========================================= */
+
+      function checkoutFormatNaira(amount) {
+        return "₦" + Number(amount).toLocaleString("en-NG");
+      }
+
+      /* =========================================
+   CALCULATE SUBTOTAL
+========================================= */
+
+      function calculateCheckoutSubtotal(cart) {
+        return cart.reduce((total, item) => {
+          const price = Number(item.price) || 0;
+
+          const quantity = Number(item.quantity) || 0;
+
+          return total + price * quantity;
+        }, 0);
+      }
+
+      /* =========================================
+   DELIVERY CALCULATION
+========================================= */
+
+      function calculateDelivery(state, subtotal) {
+        const zone = checkoutDeliveryZones.find(
+          (deliveryZone) => deliveryZone.state === state,
+        );
+        if (!zone) return null;
+        if (subtotal >= checkoutFreeDeliveryThreshold) {
+          return 0;
+        }
+        return Number(zone.fee);
+      }
+
+      async function loadCheckoutDeliveryConfig() {
+        const stateSelect = document.querySelector("#state");
+        const stateMessage = document.querySelector("#delivery-state-message");
+        try {
+          const response = await fetch("/api/delivery-zones/", {
+            cache: "no-store",
+          });
+          if (!response.ok) {
+            throw new Error(`Delivery settings returned ${response.status}.`);
+          }
+          const config = await response.json();
+          if (!Array.isArray(config.zones)) {
+            throw new Error("Delivery settings are not available.");
+          }
+          checkoutDeliveryZones = config.zones;
+          checkoutFreeDeliveryThreshold =
+            Number(config.free_delivery_threshold) || 0;
+          if (stateSelect) {
+            const selectedState = stateSelect.value;
+            stateSelect.replaceChildren(new Option("Select state", ""));
+            checkoutDeliveryZones.forEach((zone) => {
+              stateSelect.add(new Option(zone.state, zone.state));
+            });
+            if (
+              checkoutDeliveryZones.some((zone) => zone.state === selectedState)
+            ) {
+              stateSelect.value = selectedState;
+            }
+          }
+          checkoutDeliveryConfigLoaded = true;
+          if (stateMessage) stateMessage.textContent = "";
+          renderCheckout();
+        } catch (error) {
+          console.error("Unable to load delivery settings:", error);
+          if (stateMessage) {
+            stateMessage.textContent =
+              "Delivery options could not be loaded. Please refresh and try again.";
+          }
+          checkoutDeliveryConfigLoaded = false;
+        }
+      }
+
+      /* =========================================
+   RENDER CHECKOUT
+========================================= */
+
+      function renderCheckout() {
+        const cart = getCheckoutCart();
+
+        if (!checkoutItems) {
+          return;
+        }
+
+        /* -----------------------------------------
+       EMPTY CART
+    ----------------------------------------- */
+
+        if (cart.length === 0) {
+          checkoutItems.innerHTML = `
+
+            <div class="checkout-empty">
+
+                <h3>
+                    Your cart is empty
+                </h3>
+
+                <p>
+                    Add a product before checking out.
+                </p>
+
+                <a href="shop.html">
+                    SHOP NOW
+                </a>
+
+            </div>
+
+        `;
+
+          if (checkoutSubtotal) {
+            checkoutSubtotal.textContent = "₦0";
+          }
+
+          if (checkoutTotal) {
+            checkoutTotal.textContent = "₦0";
+          }
+
+          return;
+        }
+
+        /* -----------------------------------------
+       CLEAR OLD ITEMS
+    ----------------------------------------- */
+
+        checkoutItems.innerHTML = "";
+
+        /* -----------------------------------------
+       CALCULATE SUBTOTAL
+    ----------------------------------------- */
+
+        const subtotal = calculateCheckoutSubtotal(cart);
+
+        /* -----------------------------------------
+       DISPLAY PRODUCTS
+    ----------------------------------------- */
+
+        cart.forEach((item) => {
+          const price = Number(item.price) || 0;
+
+          const quantity = Number(item.quantity) || 0;
+
+          const itemTotal = price * quantity;
+
+          const row = document.createElement("div");
+
+          row.className = "checkout-item";
+
+          row.innerHTML = `
+
+            <div class="checkout-item-image">
+                ${item.image ? `<img src="${item.image}" alt="${item.name}" loading="lazy">` : (item.category || "Product").toUpperCase()}
+            </div>
+
+
+            <div class="checkout-item-info">
+
+                <h3>
+                    ${item.name}
+                </h3>
+
+                <p>
+                    ${checkoutFormatNaira(price)}
+                    × ${quantity}
+                </p>
+
+            </div>
+
+
+            <strong>
+                ${checkoutFormatNaira(itemTotal)}
+            </strong>
+
+        `;
+
+          checkoutItems.appendChild(row);
+        });
+
+        /* -----------------------------------------
+       DELIVERY
+    ----------------------------------------- */
+
+        const state = document.querySelector("#state")?.value || "";
+
+        const delivery = calculateDelivery(state, subtotal);
+
+        /* -----------------------------------------
+       TOTAL
+    ----------------------------------------- */
+
+        const total = subtotal + delivery;
+
+        /* -----------------------------------------
+       UPDATE SUMMARY
+    ----------------------------------------- */
+
+        if (checkoutSubtotal) {
+          checkoutSubtotal.textContent = checkoutFormatNaira(subtotal);
+        }
+
+        if (checkoutDelivery) {
+          if (!state) {
+            checkoutDelivery.textContent = "Select state";
+          } else if (delivery === null) {
+            checkoutDelivery.textContent = "Unavailable";
+          } else if (delivery === 0) {
+            checkoutDelivery.textContent = "FREE";
+          } else {
+            checkoutDelivery.textContent = checkoutFormatNaira(delivery);
+          }
+        }
+
+        if (checkoutTotal) {
+          checkoutTotal.textContent = checkoutFormatNaira(total);
+        }
+      }
+
+      /* =========================================
+   INITIAL RENDER
+========================================= */
+
+      renderCheckout();
+      loadCheckoutDeliveryConfig();
+
+      /* =========================================
+   UPDATE DELIVERY WHEN STATE CHANGES
+========================================= */
+
+      const checkoutState = document.querySelector("#state");
+
+      checkoutState?.addEventListener("change", renderCheckout);
+
+      /* =========================================
+   SUBMIT CHECKOUT
+========================================= */
+
+      checkoutForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const cart = getCheckoutCart();
+
+        /* -------------------------------------
+           CHECK EMPTY CART
+        ------------------------------------- */
+
+        if (cart.length === 0) {
+          checkoutMessage.textContent =
+            "Your cart is empty. Add a product before placing your order.";
+
+          checkoutMessage.className = "checkout-message error";
+
+          return;
+        }
+
+        if (!checkoutDeliveryConfigLoaded) {
+          checkoutMessage.textContent =
+            "Delivery options are still loading. Please refresh and try again.";
+          checkoutMessage.className = "checkout-message error";
+          return;
+        }
+
+        /* -------------------------------------
+           FORM DATA
+        ------------------------------------- */
+
+        const formData = new FormData(checkoutForm);
+
+        const paymentMethod = formData.get("payment_method");
+
+        const fullName = formData.get("full_name");
+
+        const phone = formData.get("phone");
+
+        const state = formData.get("state");
+
+        const city = formData.get("city");
+
+        const address = formData.get("address");
+
+        const deliveryNote = formData.get("delivery_note") || "";
+
+        /* -------------------------------------
+           CALCULATE TOTAL AGAIN
+        ------------------------------------- */
+
+        const subtotal = calculateCheckoutSubtotal(cart);
+
+        const delivery = calculateDelivery(state, subtotal);
+        if (delivery === null) {
+          checkoutMessage.textContent =
+            "Delivery is not currently available to the selected state.";
+          checkoutMessage.className = "checkout-message error";
+          document.querySelector("#state")?.focus();
+          return;
+        }
+
+        const total = subtotal + delivery;
+
+        /* =====================================
+           PREPARE ORDER DATA STRUCTURE
+        ===================================== */
+
+        const orderData = {
+          id: `RK-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+          status: paymentMethod === "whatsapp" ? "pending" : "received",
+          paymentMethod,
+          customer: {
+            fullName,
+            phone,
+            email: formData.get("email"),
+            state,
+            city,
+            address,
+            deliveryNote,
+          },
+          items: cart.map((item) => ({
+            id: item.id,
+            name: item.name,
+            category: item.category,
+            price: Number(item.price) || 0,
+            quantity: Number(item.quantity) || 0,
+          })),
+          subtotal,
+          delivery,
+          total,
+        };
+
+        /* =====================================
+           WHATSAPP ORDER
+        ===================================== */
+
+        if (paymentMethod === "whatsapp") {
+          let orderMessage =
+            "Hello Rokibelle Collections,\n\n" +
+            "I would like to place an order.\n\n";
+
+          cart.forEach((item) => {
+            const price = Number(item.price) || 0;
+
+            const quantity = Number(item.quantity) || 0;
+
+            const itemTotal = price * quantity;
+
+            orderMessage += `${item.name} x${quantity} - ${checkoutFormatNaira(itemTotal)}\n`;
+          });
+
+          orderMessage += `\nSubtotal: ${checkoutFormatNaira(subtotal)}\n`;
+
+          orderMessage += `Delivery: ${
+            delivery === 0 ? "FREE" : checkoutFormatNaira(delivery)
+          }\n`;
+
+          orderMessage += `Total: ${checkoutFormatNaira(total)}\n\n`;
+
+          orderMessage += `Customer: ${fullName}\n`;
+
+          orderMessage += `Phone: ${phone}\n`;
+
+          orderMessage += `Email: ${formData.get("email")}\n`;
+
+          orderMessage += `Location: ${city}, ${state}\n`;
+
+          orderMessage += `Address: ${address}\n`;
+
+          if (deliveryNote) {
+            orderMessage += `Delivery Note: ${deliveryNote}\n`;
+          }
+
+          const whatsappNumber = WHATSAPP_NUMBER;
+          const whatsappWindow = window.open("about:blank", "_blank");
+          if (!whatsappWindow) {
+            checkoutMessage.textContent =
+              "Please allow pop-ups to continue to WhatsApp.";
+            checkoutMessage.className = "checkout-message error";
+            return;
+          }
+          whatsappWindow.opener = null;
+          checkoutMessage.textContent =
+            "Saving your pending order...";
+          checkoutMessage.className = "checkout-message";
+
+          createRealOrder(orderData)
+            .then((result) => {
+              localStorage.setItem(
+                "rokibelleLastOrder",
+                JSON.stringify(result.order)
+              );
+              localStorage.setItem(
+                "rokibellePaymentMethod",
+                "whatsapp"
+              );
+              localStorage.removeItem("rokibelleCart");
+
+              const whatsappMessage =
+                `Order reference: ${result.order.order_number}\n\n${orderMessage}`;
+              const whatsappURL =
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+              if (whatsappWindow.closed) {
+                window.location.href = whatsappURL;
+                return;
+              }
+              whatsappWindow.location.href = whatsappURL;
+
+              window.location.href =
+                "order-success.html";
+            })
+            .catch((error) => {
+              whatsappWindow.close();
+              checkoutMessage.textContent =
+                error.message ||
+                "Something went wrong while creating your order.";
+              checkoutMessage.className = "checkout-message error";
+            });
+
+          return;
+        }
+
+/* =====================================
+   CREATE REAL ORDER IN DJANGO
+===================================== */
+
+async function createRealOrder(orderData) {
+  try {
+    const response = await fetch("/orders/create/", {
+      method: "POST",
+      credentials: "same-origin",
+
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCheckoutCsrfToken(),
+      },
+
+      body: JSON.stringify(orderData),
+    });
+
+    const responseText = await response.text();
+
+    console.log("STATUS:", response.status);
+    console.log("RESPONSE:", responseText);
+
+    let data;
+
+    try {
+      data = JSON.parse(responseText);
+    } catch (error) {
+      console.error("Server did not return valid JSON:", error);
+
+      throw new Error(
+        "The server returned an invalid response. Check the browser console."
+      );
+    }
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.message || "Unable to create your order."
+      );
+    }
+
+    return data;
+
+  } catch (error) {
+    console.error("Order creation error:", error);
+
+    throw error;
+  }
+}
+
+function getCheckoutCsrfToken() {
+  const cookie = document.cookie
+    .split(";")
+    .map((value) => value.trim())
+    .find((value) => value.startsWith("csrftoken="));
+
+  return cookie ? decodeURIComponent(cookie.slice("csrftoken=".length)) : "";
+}
+
+async function initializePaystackPayment(orderToken) {
+  const response = await fetch("/orders/initialize-payment/", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": getCheckoutCsrfToken(),
+    },
+    body: JSON.stringify({ order_token: orderToken }),
+  });
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to initialize payment.");
+  }
+
+  return data;
+}
+
+/* =====================================
+   SEND ORDER TO DJANGO
+===================================== */
+
+function createCheckoutFingerprint(orderData) {
+    const checkoutSnapshot = {
+        customer: {
+            fullName: orderData.customer.fullName.trim(),
+            phone: orderData.customer.phone.trim(),
+            email: orderData.customer.email.trim().toLowerCase(),
+            state: orderData.customer.state.trim(),
+            city: orderData.customer.city.trim(),
+            address: orderData.customer.address.trim(),
+            deliveryNote: orderData.customer.deliveryNote.trim(),
+        },
+
+        items: orderData.items
+            .map((item) => ({
+                id: String(item.id),
+                quantity: Number(item.quantity),
+            }))
+            .sort((a, b) => a.id.localeCompare(b.id)),
+
+        subtotal: Number(orderData.subtotal),
+        delivery: Number(orderData.delivery),
+        total: Number(orderData.total),
+    };
+
+    return JSON.stringify(checkoutSnapshot);
+}
+
+async function startOnlineCheckout() {
+    try {
+        const currentFingerprint =
+            createCheckoutFingerprint(orderData);
+
+        let orderToken = sessionStorage.getItem(
+            "rokibellePendingOrderToken"
+        );
+
+        const savedFingerprint = sessionStorage.getItem(
+            "rokibellePendingOrderFingerprint"
+        );
+
+        // Reuse the existing order only when its checkout data matches.
+        if (
+            orderToken &&
+            savedFingerprint === currentFingerprint
+        ) {
+            // Continue with the existing pending order.
+        } else {
+            // Do not silently replace an existing pending order.
+            if (orderToken) {
+                throw new Error(
+                    "Your previous checkout has different details. Please resolve or confirm that previous order before starting another payment."
+                );
+            }
+
+            const result = await createRealOrder(orderData);
+
+            if (!result.order_token) {
+                throw new Error(
+                    "Order authorization token was not received."
+                );
+            }
+
+            orderToken = result.order_token;
+
+            sessionStorage.setItem(
+                "rokibellePendingOrderToken",
+                orderToken
+            );
+
+            sessionStorage.setItem(
+                "rokibellePendingOrderFingerprint",
+                currentFingerprint
+            );
+
+            localStorage.setItem(
+                "rokibelleLastOrder",
+                JSON.stringify(result.order)
+            );
+        }
+
+        localStorage.setItem(
+            "rokibellePaymentMethod",
+            "online"
+        );
+
+        checkoutMessage.textContent =
+            "Connecting to secure payment...";
+
+        checkoutMessage.className = "checkout-message";
+
+        // Initialize payment using the existing order token.
+        const payment = await initializePaystackPayment(orderToken);
+
+        // Clear the cart only after initialization succeeds.
+        localStorage.removeItem("rokibelleCart");
+
+        window.location.assign(payment.authorization_url);
+
+    } catch (error) {
+        console.error("Online checkout error:", error);
+
+        checkoutMessage.textContent =
+            error.message ||
+            "Unable to initialize payment. Please try again.";
+
+        checkoutMessage.className = "checkout-message error";
+    }
+}
+
+startOnlineCheckout();
+      });
+    </script>
+  </body>
+</html>

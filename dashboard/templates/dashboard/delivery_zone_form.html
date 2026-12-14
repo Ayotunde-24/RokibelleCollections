@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Edit delivery area{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">DELIVERY MANAGEMENT</p><h1>Edit {{ zone.state }}</h1><p>Disabled areas will not be available in checkout.</p></div></div>
+  <section class="panel form-panel"><form method="post">{% csrf_token %}
+    {% for field in form %}<div class="form-field {% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">{% if field.field.widget.input_type == "checkbox" %}{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+    <div class="form-actions"><button class="button button-primary" type="submit">Save delivery area</button><a class="button button-secondary" href="{% url 'dashboard:delivery-settings' %}">Cancel</a></div>
+  </form></section>
+{% endblock %}

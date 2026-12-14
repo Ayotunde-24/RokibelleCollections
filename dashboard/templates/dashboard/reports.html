@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">BUSINESS PERFORMANCE</p>
+      <h1>Reports</h1>
+      <p>Accepted orders exclude pending confirmations and cancellations. Paid revenue includes accepted orders marked paid; recent figures cover the last 30 days.</p>
+    </div>
+  </div>
+
+  <section class="stat-grid" aria-label="Sales and payment summary">
+    <div class="stat-card"><span>Accepted orders</span><strong>{{ order_count }}</strong></div>
+    <div class="stat-card"><span>Orders, last 30 days</span><strong>{{ recent_order_count }}</strong></div>
+    <div class="stat-card"><span>Accepted order value</span><strong>&#8358;{{ sales_total|floatformat:2 }}</strong></div>
+    <div class="stat-card"><span>Paid revenue</span><strong>&#8358;{{ paid_total|floatformat:2 }}</strong></div>
+    <div class="stat-card"><span>Paid revenue, last 30 days</span><strong>&#8358;{{ recent_paid_total|floatformat:2 }}</strong></div>
+    <div class="stat-card"><span>Outstanding payments</span><strong>&#8358;{{ outstanding_payments|floatformat:2 }}</strong></div>
+    <div class="stat-card"><span>Refunded payments</span><strong>&#8358;{{ refunded_total|floatformat:2 }}</strong></div>
+  </section>
+
+  <section class="panel">
+    <p class="eyebrow">POPULAR PRODUCTS</p>
+    <h2>Top items by units sold in paid orders</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Units</th><th>Item sales</th></tr></thead>
+        <tbody>
+          {% for product in top_products %}
+            <tr>
+              <td>{{ product.product_name }}</td>
+              <td>{{ product.units }}</td>
+              <td>&#8358;{{ product.sales|floatformat:2 }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="empty-state">No paid orders to report yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

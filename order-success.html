@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Order confirmation - Rokibelle Collections"
+    >
+
+    <title>Order Received | Rokibelle Collections</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         ANNOUNCEMENT
+    ========================================== -->
+
+    <div class="announcement-bar">
+
+        <span>✦</span>
+
+        <p>
+            <span data-store-announcement hidden></span>
+        </p>
+
+        <span>✦</span>
+
+    </div>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a
+                href="index.html"
+                class="nav-logo"
+            >
+
+                <span>ROKIBELLE</span>
+
+                <small>COLLECTIONS</small>
+
+            </a>
+
+            <div class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="shop.html">
+                    Shop
+                </a>
+
+                <a href="shop.html?category=jewelry">
+                    Jewelry
+                </a>
+
+                <a href="shop.html?category=beauty">
+                    Beauty
+                </a>
+
+                <a href="shop.html?category=fragrance">
+                    Fragrance
+                </a>
+
+                <a href="shop.html?category=accessories">
+                    Accessories
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <button
+                    class="nav-icon search-trigger"
+                    type="button"
+                    aria-label="Search"
+                >
+
+                    <span class="icon-search"></span>
+
+                </button>
+
+                <a
+                    href="wishlist.html"
+                    class="nav-icon"
+                    aria-label="Wishlist"
+                >
+
+                    <span class="icon-heart"></span>
+
+                </a>
+
+                <button
+                    class="nav-icon account-trigger"
+                    type="button"
+                    aria-label="Account"
+                >
+
+                    <span class="icon-user"></span>
+
+                </button>
+
+                <button
+                    class="nav-icon cart-trigger"
+                    type="button"
+                    aria-label="Shopping cart"
+                >
+
+                    <span class="icon-bag"></span>
+
+                    <span class="cart-count">
+                        0
+                    </span>
+
+                </button>
+
+                <button
+                    class="mobile-menu-button"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+
+        </nav>
+
+        <div class="mobile-navigation">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="shop.html">
+                Shop
+            </a>
+
+            <a href="shop.html?category=jewelry">
+                Jewelry
+            </a>
+
+            <a href="shop.html?category=beauty">
+                Beauty
+            </a>
+
+            <a href="shop.html?category=fragrance">
+                Fragrance
+            </a>
+
+            <a href="shop.html?category=accessories">
+                Accessories
+            </a>
+
+            <a href="#">
+                Collections
+            </a>
+
+            <div class="mobile-navigation-divider"></div>
+
+            <a href="#">
+                Contact
+            </a>
+
+            <a href="#">
+                WhatsApp
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- =========================================
+         ORDER SUCCESS
+    ========================================== -->
+
+    <main>
+
+        <section class="order-success-page">
+
+            <div class="order-success-card">
+
+                <div class="order-success-icon">
+                    ✦
+                </div>
+
+                <p class="section-eyebrow">
+                    ROKIBELLE COLLECTIONS
+                </p>
+
+                <h1>
+                    Order Received
+                </h1>
+
+                <p class="order-success-message">
+
+                    Thank you for shopping with
+                    Rokibelle Collections.
+
+                    Your order information has been
+                    received and we will contact you
+                    shortly to confirm your order.
+
+                </p>
+
+                <div class="order-success-divider"></div>
+
+                <div class="order-success-details">
+
+                    <div>
+
+                        <span>
+                            ORDER STATUS
+                        </span>
+
+                        <strong id="success-status">
+                            Received
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ORDER ID
+                        </span>
+
+                        <strong id="success-order-id">
+                            -
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            PAYMENT
+                        </span>
+
+                        <strong id="success-payment">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            TOTAL
+                        </span>
+
+                        <strong id="success-total">
+                            ₦0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="order-success-actions">
+
+                    <a
+                        href="shop.html"
+                        class="place-order-button"
+                    >
+                        CONTINUE SHOPPING
+                    </a>
+
+                    <a
+                        href="index.html"
+                        class="order-success-home"
+                    >
+                        Return Home
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================================
+         SEARCH OVERLAY
+    ========================================== -->
+
+    <div
+        class="search-overlay"
+        aria-hidden="true"
+    >
+
+        <div class="search-overlay-inner">
+
+            <div class="search-overlay-header">
+
+                <p>
+                    Search Rokibelle
+                </p>
+
+                <button
+                    class="search-close"
+                    type="button"
+                    aria-label="Close search"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <form class="search-form">
+
+                <input
+                    type="search"
+                    placeholder="Search jewelry, fragrance, beauty..."
+                    aria-label="Search products"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        /*
+         * =========================================
+         * ORDER SUCCESS
+         * =========================================
+         */
+        const paymentStatus = document.querySelector("#success-payment");
+        const orderStatus = document.querySelector("#success-status");
+        const orderId = document.querySelector("#success-order-id");
+        const orderTotal = document.querySelector("#success-total");
+
+        const params = new URLSearchParams(window.location.search);
+        const paymentToken = params.get("token");
+        const paymentResult = params.get("payment");
+
+        const lastOrder = JSON.parse(
+            localStorage.getItem("rokibelleLastOrder") || "null"
+        );
+        const lastPaymentMethod = localStorage.getItem(
+            "rokibellePaymentMethod"
+        );
+
+        // Keep the existing WhatsApp order behaviour.
+        if (lastPaymentMethod === "whatsapp") {
+            if (lastOrder) {
+                if (orderStatus) {
+                    orderStatus.textContent = lastOrder.status || "Received";
+                }
+
+                if (orderId) {
+                    orderId.textContent =
+                        lastOrder.order_number || lastOrder.id || "-";
+                }
+
+                if (orderTotal) {
+                    orderTotal.textContent =
+                        "₦" + Number(lastOrder.total || 0).toLocaleString("en-NG");
+                }
+            }
+
+            if (paymentStatus) {
+                paymentStatus.textContent = "WhatsApp Order";
+            }
+        // Online orders must be checked against Django.
+        } else if (paymentToken) {
+            async function loadVerifiedPayment() {
+                try {
+                    const response = await fetch(
+                        `/orders/payment-status/?token=${encodeURIComponent(paymentToken)}`,
+                        {
+                            method: "GET",
+                            credentials: "same-origin",
+                        }
+                    );
+                    const data = await response.json();
+
+                    if (!response.ok || !data.success) {
+                        throw new Error(
+                            data.message || "Unable to retrieve payment information."
+                        );
+                    }
+
+                    const order = data.order;
+                    const inventoryReviewRequired =
+                        order.inventory_review_required;
+
+                    if (order.payment_status === "paid") {
+                        sessionStorage.removeItem(
+                            "rokibellePendingOrderToken"
+                        );
+                        sessionStorage.removeItem(
+                            "rokibellePendingOrderFingerprint"
+                        );
+                    }
+
+                    if (orderId) {
+                        orderId.textContent = order.order_number;
+                    }
+
+                    if (orderStatus) {
+                        orderStatus.textContent = order.status;
+                    }
+
+                    if (orderTotal) {
+                        orderTotal.textContent =
+                            "₦" + Number(order.total).toLocaleString("en-NG");
+                    }
+
+                    if (paymentStatus) {
+                        if (order.inventory_review_required) {
+                           paymentStatus.textContent =
+                           "Payment successful. Your order is being reviewed by the store before fulfilment.";
+                        } else {
+                              paymentStatus.textContent =
+                               order.payment_status_display;
+                            }
+                    }
+
+                    if (inventoryReviewRequired) {
+                        inventoryReviewRequired.textContent = order.inventory_review_required ? "Yes" : "No";
+                    }
+                } catch (error) {
+                    console.error("Payment status error:", error);
+
+                    if (paymentStatus) {
+                        paymentStatus.textContent =
+                            "Payment status could not be confirmed. Please contact the store.";
+                    }
+                }
+            }
+
+            loadVerifiedPayment();
+        } else {
+            if (paymentStatus) {
+                paymentStatus.textContent =
+                    paymentResult === "unverified"
+                        ? "Payment could not be verified."
+                        : "Payment status unavailable.";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

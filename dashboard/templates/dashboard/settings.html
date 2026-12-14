@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Store settings{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">STOREFRONT CONTENT</p><h1>Store settings</h1><p>Homepage copy, promotion text, contact details, stock threshold and featured products. Set fees and free-delivery minimum under Delivery settings.</p></div></div>
+  <section class="panel form-panel"><form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="notice error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}
+      <div class="form-field {% if field.name == 'featured_products' %}checkbox-list{% elif field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+    {% if form.instance.hero_image %}<p>Current homepage image</p><img class="image-preview" src="{{ form.instance.hero_image.url }}" alt="Current homepage banner">{% endif %}
+    <div class="form-actions"><button class="button button-primary" type="submit">Save store settings</button></div>
+  </form></section>
+{% endblock %}

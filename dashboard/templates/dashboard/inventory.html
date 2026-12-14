@@ -1,0 +1,138 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">STOCK CONTROL</p>
+      <h1>Inventory</h1>
+      <p>Low stock is {{ low_stock_threshold }} units or fewer. Manual changes are recorded in the ledger.</p>
+    </div>
+  </div>
+
+  <form class="toolbar" method="get">
+    <div class="form-field toolbar-search">
+      <label for="q">Find product</label>
+      <input id="q" name="q" value="{{ query }}" placeholder="Product or category">
+    </div>
+    <label class="checkbox-field">
+      <input type="checkbox" name="low" value="1" {% if low_only %}checked{% endif %}>
+      Low stock only
+    </label>
+    <label class="checkbox-field">
+      <input type="checkbox" name="out" value="1" {% if out_only %}checked{% endif %}>
+      Out of stock only
+    </label>
+    <button class="button button-secondary" type="submit">Filter</button>
+  </form>
+
+  <section class="panel">
+    <h2>Current stock</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Availability</th>
+            <th>Current stock</th>
+            <th>Stock actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in page %}
+            <tr>
+              <td>
+                {{ product.name }}
+                {% if not product.is_published %}<br><small>Hidden from storefront</small>{% endif %}
+              </td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.get_availability_display }}</td>
+              <td>
+                <strong>{{ product.stock }}</strong>
+                {% if product.stock <= low_stock_threshold %}<br><small class="field-error">Low stock</small>{% endif %}
+              </td>
+              <td>
+                <details class="inventory-actions">
+                  <summary class="button button-secondary button-small">Manage stock</summary>
+                  <div class="inventory-actions-panel">
+                    <form method="post" action="{% url 'dashboard:inventory-adjust' product.pk %}" class="inventory-action-card">
+                      {% csrf_token %}
+                      <h3>Set quantity</h3>
+                      <p>Replace the recorded total.</p>
+                      <label>
+                        New quantity
+                        <input type="number" name="new_stock" min="0" value="{{ product.stock }}" required aria-label="New stock quantity for {{ product.name }}">
+                      </label>
+                      <label>
+                        Reason
+                        <input type="text" name="note" maxlength="500" placeholder="Why are you setting stock?" required aria-label="Set quantity reason for {{ product.name }}">
+                      </label>
+                      <button class="button button-secondary button-small" type="submit">Save quantity</button>
+                    </form>
+
+                    <form method="post" action="{% url 'dashboard:inventory-change' product.pk %}" class="inventory-action-card">
+                      {% csrf_token %}
+                      <h3>Adjust stock</h3>
+                      <p>Add to or remove from the total.</p>
+                      <div class="inventory-adjustment-fields">
+                        <label>
+                          Action
+                          <select name="direction" required aria-label="Add or remove stock for {{ product.name }}">
+                            <option value="add">Add stock</option>
+                            <option value="remove">Remove stock</option>
+                          </select>
+                        </label>
+                        <label>
+                          Quantity
+                          <input type="number" name="quantity" min="1" required aria-label="Adjustment quantity for {{ product.name }}">
+                        </label>
+                      </div>
+                      <label>
+                        Reason
+                        <input type="text" name="note" maxlength="500" placeholder="Why is stock changing?" required aria-label="Adjustment reason for {{ product.name }}">
+                      </label>
+                      <button class="button button-primary button-small" type="submit">Apply adjustment</button>
+                    </form>
+                  </div>
+                </details>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="empty-state">No products found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "dashboard/pagination.html" with page=page %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">AUDIT TRAIL</p>
+        <h2>Recent stock changes</h2>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Product</th><th>Change</th><th>Reason</th><th>Order</th><th>By</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for movement in movements %}
+            <tr>
+              <td>{{ movement.product_name }}</td>
+              <td>{% if movement.change > 0 %}+{% endif %}{{ movement.change }}</td>
+              <td>{{ movement.get_reason_display }}{% if movement.note %}<br><small>{{ movement.note }}</small>{% endif %}</td>
+              <td>{% if movement.order %}<a href="{% url 'dashboard:order-detail' movement.order_id %}">{{ movement.order.order_number }}</a>{% else %}&mdash;{% endif %}</td>
+              <td>{{ movement.created_by|default:"System" }}</td>
+              <td>{{ movement.created_at|date:"M j, Y H:i" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="empty-state">No stock changes recorded.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

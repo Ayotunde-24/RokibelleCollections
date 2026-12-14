@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">CATALOG ORGANISATION</p><h1>Categories</h1><p>Categories are shared with the existing storefront catalog.</p></div><a class="button button-primary" href="{% url 'dashboard:category-create' %}">Add category</a></div>
+  <section class="panel"><div class="table-wrap"><table>
+    <thead><tr><th>Category</th><th>Slug</th><th>Products</th><th>Visibility</th><th>Actions</th></tr></thead>
+    <tbody>{% for category in categories %}
+      <tr><td>{% if category.image %}<img class="image-preview" src="{{ category.image.url }}" alt="" loading="lazy">{% endif %}<strong>{{ category.name }}</strong></td><td>{{ category.slug }}</td><td>{{ category.product_count }}</td><td>{% if category.is_published %}Published{% else %}Hidden{% endif %}</td><td><div class="row-actions"><a class="button button-secondary button-small" href="{% url 'dashboard:category-edit' category.pk %}">Edit</a><a class="button button-danger button-small" href="{% url 'dashboard:category-delete' category.pk %}">Delete</a></div></td></tr>
+    {% empty %}<tr><td colspan="5" class="empty-state">No categories yet.</td></tr>{% endfor %}</tbody>
+  </table></div></section>
+{% endblock %}

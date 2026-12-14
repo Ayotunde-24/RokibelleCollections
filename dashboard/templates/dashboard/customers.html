@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h1>Customers</h1><p>Contact details and purchase history are drawn from existing orders.</p></div></div>
+  <form class="toolbar" method="get"><div class="form-field toolbar-search"><label for="q">Search customers</label><input id="q" name="q" value="{{ query }}" placeholder="Name, phone, email or city"></div><button class="button button-secondary" type="submit">Search</button></form>
+  <section class="panel"><div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Contact</th><th>Location</th><th>Orders</th><th>Customer since</th><th></th></tr></thead>
+    <tbody>{% for customer in page %}<tr><td><a href="{% url 'dashboard:customer-detail' customer.pk %}">{{ customer.full_name }}</a></td><td>{{ customer.phone }}<br><small>{{ customer.email }}</small></td><td>{{ customer.city }}, {{ customer.state }}</td><td>{{ customer.order_count }}</td><td>{{ customer.created_at|date:"M j, Y" }}</td><td><a class="button button-secondary button-small" href="{% url 'dashboard:customer-detail' customer.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="6" class="empty-state">No customers found.</td></tr>{% endfor %}</tbody>
+  </table></div>{% include "dashboard/pagination.html" with page=page %}</section>
+{% endblock %}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rokibelle Collections - Jewelry, Beauty, Fragrances and Accessories"
+    />
+    <title>Rokibelle Collections | Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="announcement-bar">
+      <span>✦</span>
+      <p data-store-announcement hidden></p>
+      <span>✦</span>
+    </div>
+
+    <header class="site-header">
+      <nav class="navbar">
+        <a href="index.html" class="nav-logo">
+          <span>ROKIBELLE</span>
+          <small>COLLECTIONS</small>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="shop.html" class="active">Shop</a>
+          <a href="index.html#brand-story">About</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            class="nav-icon search-trigger"
+            type="button"
+            aria-label="Search"
+          >
+            <span class="icon-search" aria-hidden="true"></span>
+          </button>
+
+          <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+            <span class="icon-heart" aria-hidden="true"></span>
+          </a>
+
+          <button
+            class="nav-icon account-trigger"
+            type="button"
+            aria-label="Account"
+          >
+            <span class="icon-user" aria-hidden="true"></span>
+          </button>
+
+          <button
+            class="nav-icon cart-trigger"
+            type="button"
+            aria-label="Shopping cart"
+          >
+            <span class="icon-bag" aria-hidden="true"></span>
+            <span class="cart-count">0</span>
+          </button>
+
+          <button
+            class="mobile-menu-button"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="index.html#brand-story">About</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </header>
+    <main>
+      <!-- =========================================
+         SHOP HERO
+       ========================================== -->
+
+      <section class="shop-hero">
+        <p class="section-eyebrow">DISCOVER ROKIBELLE</p>
+
+        <h1>Shop the Collection</h1>
+
+        <p>
+          Explore jewelry, beauty, fragrance, watches, gifts and accessories
+          selected to complement your individual style.
+        </p>
+      </section>
+
+      <!-- =========================================
+         SHOP CONTROLS
+      ========================================== -->
+
+      <section class="shop-page">
+        <div class="shop-toolbar">
+          <p class="product-count">
+            <span id="visible-product-count">12</span> Products
+          </p>
+
+          <div class="shop-toolbar-actions">
+            <div
+              class="shop-category-filters"
+              id="shop-category-filters"
+              role="group"
+              aria-label="Filter products by category"
+            ></div>
+
+            <select
+              class="sort-select"
+              id="sort-products"
+              aria-label="Sort products"
+            >
+              <option value="default">Sort by</option>
+
+              <option value="low-high">Price: Low to High</option>
+
+              <option value="high-low">Price: High to Low</option>
+
+              <option value="name">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+
+        <div class="shop-product-grid" id="shop-product-grid">
+          <div class="shop-loading">Loading products...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span>ROKIBELLE</span>
+            <small>COLLECTIONS</small>
+          </a>
+          <p>
+            Jewelry, beauty, fragrance and accessories curated for your
+            individual style.
+          </p>
+          <div class="footer-socials">
+            <span class="social-link-unavailable">IG</span>
+            <span class="social-link-unavailable">TT</span>
+            <span class="social-link-unavailable">WA</span>
+          </div>
+        </div>
+
+        <!-- Shop -->
+        <div class="footer-column">
+          <h3>Shop</h3>
+          <a href="shop.html">New Arrivals</a>
+          <a href="shop.html?category=jewelry">Jewelry</a>
+          <a href="shop.html?category=beauty">Beauty</a>
+          <a href="shop.html?category=fragrance">Fragrance</a>
+          <a href="shop.html?category=watches">Watches</a>
+          <a href="shop.html?category=gifts">Gifts</a>
+          <a href="shop.html?category=accessories">Accessories</a>
+          <a href="shop.html?category=other">Other products</a>
+        </div>
+
+        <!-- Help -->
+        <div class="footer-column">
+          <h3>Help</h3>
+          <a href="index.html#contact">Contact us</a>
+          <span class="footer-link-unavailable"
+            >Delivery information coming soon</span
+          >
+          <span class="footer-link-unavailable">Returns coming soon</span>
+          <span class="footer-link-unavailable">FAQs coming soon</span>
+          <span class="footer-link-unavailable"
+            >Order tracking coming soon</span
+          >
+        </div>
+
+        <!-- Information -->
+        <div class="footer-column">
+          <h3>Information</h3>
+          <span class="footer-link-unavailable">Our Story coming soon</span>
+          <span class="footer-link-unavailable"
+            >Terms &amp; Conditions coming soon</span
+          >
+          <span class="footer-link-unavailable"
+            >Privacy Policy coming soon</span
+          >
+          <span class="footer-link-unavailable"
+            >Shipping Policy coming soon</span
+          >
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Rokibelle Collections. All rights reserved.</p>
+        <p>Made with intention.</p>
+      </div>
+    </footer>
+    <!-- =========================================
+          CART DRAWER
+        ========================================= -->
+
+    <div class="cart-overlay"></div>
+    <aside class="cart-drawer" aria-label="shopping-cart">
+      <div class="cart-header">
+        <div>
+          <p class="cart-eyebrow">YOUR BAG</p>
+          <h2>YOUR CART</h2>
+        </div>
+        <button type="button" class="cart-close" aria-label="Close cart">
+          ×
+        </button>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <div class="empty-cart">
+          <div class="empty-cart-icon">♡</div>
+          <h3>Your cart is empty</h3>
+          <p>Discover something beautiful from Rokibelle Collections</p>
+          <a href="shop.html" class="empty-cart-button">SHOP NOW</a>
+        </div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">₦0</strong>
+        </div>
+        <p class="cart-note">Delivery charges will be calculated at checkout</p>
+        <button type="button" class="checkout-button" id="checkout-button">
+          PROCEED TO CHECKOUT
+        </button>
+      </div>
+    </aside>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

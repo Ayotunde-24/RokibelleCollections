@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore product details and shop the Rokibelle Collections.">
+
+    <title>Product | Rokibelle Collections</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         ANNOUNCEMENT
+    ========================================== -->
+
+    <div class="announcement-bar">
+
+        <span>✦</span>
+
+        <p>
+            <span data-store-announcement hidden></span>
+        </p>
+
+        <span>✦</span>
+
+    </div>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">
+                <span>ROKIBELLE</span>
+                <small>COLLECTIONS</small>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="shop.html?category=jewelry">Jewelry</a>
+                <a href="shop.html?category=beauty">Beauty</a>
+                <a href="shop.html?category=fragrance">Fragrance</a>
+                <a href="shop.html?category=accessories">Accessories</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button class="nav-icon search-trigger" type="button" aria-label="Search">
+                    <span class="icon-search"></span>
+                </button>
+
+                <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+                    <span class="icon-heart"></span>
+                </a>
+
+                <button class="nav-icon account-trigger" type="button" aria-label="Account">
+                    <span class="icon-user"></span>
+                </button>
+
+                <button class="nav-icon cart-trigger" type="button" aria-label="Shopping cart">
+
+                    <span class="icon-bag"></span>
+
+                    <span class="cart-count">
+                        0
+                    </span>
+
+                </button>
+
+                <button class="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+            </div>
+        </nav>
+
+        <div class="mobile-navigation">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="shop.html">
+                Shop
+            </a>
+
+            <a href="shop.html?category=jewelry">
+                Jewelry
+            </a>
+
+            <a href="shop.html?category=beauty">
+                Beauty
+            </a>
+
+            <a href="shop.html?category=fragrance">
+                Fragrance
+            </a>
+
+            <a href="shop.html?category=accessories">
+                Accessories
+            </a>
+
+
+
+        </div>
+    </header>
+
+
+    <!-- =========================================
+         PRODUCT
+    ========================================== -->
+
+    <main>
+
+        <section class="product-page">
+
+            <!-- Breadcrumb -->
+
+            <div class="product-breadcrumb">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <span>/</span>
+
+                <a href="shop.html">
+                    Shop
+                </a>
+
+                <span>/</span>
+
+                <span id="product-breadcrumb-name">
+                    Product
+                </span>
+
+            </div>
+
+            <p class="product-status" id="product-status" role="status" aria-live="polite">
+                Loading product details…
+            </p>
+            <a class="product-status-link" id="product-status-link" href="shop.html" hidden>
+                Browse all products
+            </a>
+
+            <!-- Product Details -->
+
+            <div class="product-detail-layout">
+
+                <div class="product-gallery">
+                    <div class="product-main-image">
+                        <span class="product-detail-placeholder" id="product-image-fallback">Loading product…</span>
+                        <img id="product-main-image" alt="" hidden>
+                    </div>
+                    <div class="product-thumbnails" id="product-thumbnails" hidden></div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-detail-info" hidden>
+
+                <p class="product-detail-category"></p>
+
+                <h1></h1>
+
+                <p class="product-detail-price"></p>
+                <p class="product-detail-description"></p>
+
+
+                <!-- Quantity -->
+
+                <div class="product-quantity">
+
+                    <span>
+                        Quantity
+                    </span>
+
+                    <div class="quantity-control">
+
+                        <button type="button" class="quantity-button" id="quantity-minus" aria-label="Decrease quantity" disabled>
+                            −
+                        </button>
+
+                        <span id="product-quantity">
+                            1
+                        </span>
+
+                        <button type="button" class="quantity-button" id="quantity-plus" aria-label="Increase quantity" disabled>
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Actions -->
+
+                <div class="product-actions">
+
+                    <button type="button" class="product-add-cart" id="product-add-cart" disabled>
+                        ADD TO CART
+                    </button>
+
+
+                    <button type="button" class="product-buy-now" id="product-buy-now" disabled>
+                        BUY NOW
+                    </button>
+
+                </div>
+
+
+                <button type="button" class="wishlist-button product-detail-wishlist"
+                    aria-label="Add this product to wishlist" aria-pressed="false" disabled>
+                    ♡ Save to wishlist
+                </button>
+
+
+                <!-- Product Information -->
+
+                <div class="product-information">
+
+                    <details open>
+
+                        <summary>
+                            Description
+                        </summary>
+
+                        <p class="product-information-description"></p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>Delivery</summary>
+
+                        <p>
+                            Delivery charges are calculated at checkout based on your destination.
+                            Orders over ₦70,000 qualify for free delivery.
+                        </p>
+
+                    </details>
+
+
+                    <details>
+
+                        <summary>Availability</summary>
+
+                        <p id="product-stock"></p>
+
+                    </details>
+
+                </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================================
+             RELATED PRODUCTS
+        ========================================== -->
+
+        <section class="related-products">
+
+            <div class="section-heading">
+
+                <p class="section-eyebrow">
+                    YOU MAY ALSO LIKE
+                </p>
+
+                <h2>
+                    Complete Your Look
+                </h2>
+
+            </div>
+
+            <p class="related-products-status" id="related-products-status" role="status" aria-live="polite">
+                Loading more pieces…
+            </p>
+
+            <div class="product-grid" id="related-products-grid" hidden>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         SEARCH OVERLAY
+    ========================================== -->
+
+    <div class="search-overlay" aria-hidden="true">
+
+        <div class="search-overlay-inner">
+
+            <div class="search-overlay-header">
+
+                <p>
+                    Search Rokibelle
+                </p>
+
+                <button class="search-close" type="button" aria-label="Close search">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form class="search-form">
+
+                <input type="search" placeholder="Search jewelry, fragrance, beauty..." aria-label="Search products"
+                    autocomplete="off" required>
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+
+            <div class="search-suggestions">
+
+                <span>
+                    Popular Searches:
+                </span>
+
+                <div>
+
+                    <button type="button">
+                        Gold Jewelry
+                    </button>
+
+                    <button type="button">
+                        Perfume
+                    </button>
+
+                    <button type="button">
+                        Lip Gloss
+                    </button>
+
+                    <button type="button">
+                        Bracelets
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CART
+    ========================================== -->
+
+    <div class="cart-overlay"></div>
+
+
+    <aside class="cart-drawer" aria-label="Shopping cart">
+
+        <div class="cart-header">
+
+            <div>
+
+                <p class="cart-eyebrow">
+                    YOUR BAG
+                </p>
+
+                <h2>
+                    YOUR CART
+                </h2>
+
+            </div>
+
+
+            <button type="button" class="cart-close" aria-label="Close cart">
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="cart-items" id="cart-items">
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    ♡
+                </div>
+
+                <h3>
+                    Your cart is empty
+                </h3>
+
+                <p>
+                    Discover something beautiful
+                    from Rokibelle Collections.
+                </p>
+
+                <a href="shop.html" class="empty-cart-button">
+                    SHOP NOW
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer">
+
+            <div class="cart-subtotal">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="cart-subtotal">
+                    ₦0
+                </strong>
+
+            </div>
+
+
+            <p class="cart-note">
+                Delivery charges will be calculated
+                at checkout.
+            </p>
+
+
+            <button type="button" class="checkout-button" id="checkout-button">
+                PROCEED TO CHECKOUT
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <script src="js/main.js"></script>
+
+    <script>
+
+        /* =========================================
+           PRODUCT QUANTITY
+        ========================================== */
+
+        const quantityMinus =
+            document.querySelector("#quantity-minus");
+
+        const quantityPlus =
+            document.querySelector("#quantity-plus");
+
+        const quantityDisplay =
+            document.querySelector("#product-quantity");
+
+
+        let productQuantity = 1;
+        let productStock = 0;
+
+
+        function updateProductQuantity() {
+
+            quantityDisplay.textContent =
+                productQuantity;
+
+        }
+
+
+        quantityMinus?.addEventListener(
+            "click",
+            () => {
+
+                if (productQuantity > 1) {
+
+                    productQuantity--;
+
+                    updateProductQuantity();
+
+                }
+
+            }
+        );
+
+
+        quantityPlus?.addEventListener(
+            "click",
+            () => {
+
+                if (productQuantity < productStock) {
+                    productQuantity++;
+
+                    updateProductQuantity();
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           ADD PRODUCT TO CART
+        ========================================== */
+
+        const productInfo =
+            document.querySelector(
+                ".product-detail-info"
+            );
+
+        /* =========================================
+           PRODUCT DATA
+        ========================================= */
+        const products = {
+
+            "gold-plated-necklace": {
+                name: "Gold Plated Necklace",
+                price: 15000,
+                category: "Necklaces",
+                description:
+                    "A timeless piece designed to elevate everyday looks. The Gold Plated Necklace brings effortless elegance to both casual and special occasions."
+            },
+
+            "matte-lipstick-set": {
+                name: "Matte Lipstick Set",
+                price: 12000,
+                category: "Beauty",
+                description:
+                    "A beautiful lipstick collection designed to complement different looks and occasions."
+            },
+
+            "signature-scent": {
+                name: "Signature Scent",
+                price: 28000,
+                category: "Fragrance",
+                description:
+                    "A refined fragrance with an elegant character, perfect for everyday wear and special occasions."
+            },
+
+            "diamond-ring": {
+                name: "Diamond Ring",
+                price: 30000,
+                category: "Rings",
+                description:
+                    "A refined statement ring designed to bring sparkle, elegance and confidence to any look."
+            },
+
+            "luxury-face-cream": {
+                name: "Luxury Face Cream",
+                price: 20000,
+                category: "Skincare",
+                description:
+                    "A rich, nourishing face cream designed to hydrate, soften and leave skin looking radiant."
+            },
+
+            "leather-handbag": {
+                name: "Leather Handbag",
+                price: 35000,
+                category: "Accessories",
+                description:
+                    "A stylish everyday handbag designed to complement your wardrobe with a sophisticated finish."
+            },
+
+            "classic-gold-chain": {
+                name: "Classic Gold Chain",
+                price: 22000,
+                category: "Chains",
+                description:
+                    "A classic gold chain designed to add a refined touch to everyday outfits."
+            },
+
+            "essential-bracelet": {
+                name: "Essential Bracelet",
+                price: 15000,
+                category: "Bracelets",
+                description:
+                    "A simple and elegant bracelet that works beautifully for everyday styling."
+            },
+
+            "signature-fragrance": {
+                name: "Signature Fragrance",
+                price: 28000,
+                category: "Perfume",
+                description:
+                    "A sophisticated fragrance created for customers who love an elegant and memorable scent."
+            },
+
+            "gloss-collection": {
+                name: "Gloss Collection",
+                price: 12000,
+                category: "Lip Gloss",
+                description:
+                    "A beautiful lip gloss collection for adding a smooth and glossy finish to your look."
+            },
+
+            "statement-sunglasses": {
+                name: "Statement Sunglasses",
+                price: 18000,
+                category: "Accessories",
+                description:
+                    "Stylish sunglasses designed to add personality and confidence to your everyday look."
+            },
+
+            "emerald-drop-earrings": {
+                name: "Emerald Drop Earrings",
+                price: 30000,
+                category: "Earrings",
+                description:
+                    "Elegant drop earrings featuring a beautiful emerald-inspired design for special occasions and everyday luxury."
+            },
+
+            "velvet-bloom": {
+                name: "Velvet Bloom",
+                price: 25000,
+                category: "Perfume",
+                description:
+                    "A luxurious fragrance with a soft and elegant character, perfect for making a lasting impression."
+            },
+
+            "rose-glow-lip-gloss": {
+                name: "Rose Glow Lip Gloss",
+                price: 8500,
+                category: "Lip Gloss",
+                description:
+                    "A soft and glossy beauty essential designed to give your lips a beautiful finishing touch."
+            },
+
+            "everyday-handbag": {
+                name: "Everyday Handbag",
+                price: 20000,
+                category: "Bags",
+                description:
+                    "A versatile handbag designed for everyday use while keeping your look stylish and polished."
+            },
+
+            "minimalist-ring-set": {
+                name: "Minimalist Ring Set",
+                price: 18000,
+                category: "Rings",
+                description:
+                    "A collection of simple, elegant rings designed for effortless everyday styling."
+            },
+
+            "nail-care-set": {
+                name: "Nail Care Set",
+                price: 10000,
+                category: "Nails",
+                description:
+                    "A practical nail care collection for keeping your nails looking neat, polished and beautiful."
+            },
+
+            "signature-wristwatch": {
+                name: "Signature Wristwatch",
+                price: 14000,
+                category: "Watches",
+                description:
+                    "A stylish wristwatch designed to complete both casual and sophisticated outfits."
+            }
+
+        };
+
+        const productImageSets = {
+            "gold-plated-necklace": [
+                "/images/Necklaces/IMG_2584.PNG",
+                "/images/Necklaces/IMG_2552.JPG",
+                "/images/Necklaces/Celebrity%20necklace.JPG"
+            ],
+            "classic-gold-chain": [
+                "/images/Necklaces/IMG_2584.PNG",
+                "/images/Necklaces/IMG_2552.JPG",
+                "/images/Necklaces/IMG_2585.PNG"
+            ],
+            "essential-bracelet": [
+                "/images/Bracelet/IMG_2566.JPG",
+                "/images/Bracelet/IMG_2589.PNG",
+                "/images/Bracelet/IMG_2590.PNG"
+            ],
+            "emerald-drop-earrings": [
+                "/images/Earring/Cute%20earring%20board.JPG",
+                "/images/Earring/12%20in%201%20Earrings.JPG",
+                "/images/Earring/Earrings%2012%20in%201.JPG"
+            ],
+            "minimalist-ring-set": [
+                "/images/Minimalist%20Jewelry.JPG"
+            ],
+            "nail-care-set": [
+                "/images/Nails/IMG_2562.JPG"
+            ],
+            "signature-wristwatch": [
+                "/images/Watches/IMG_2572.JPG",
+                "/images/Watches/IMG_2591.PNG",
+                "/images/Watches/IMG_2592.PNG"
+            ]
+        };
+
+        /* =========================================
+           GET PRODUCT FROM URL
+        ========================================= */
+
+        const urlParams =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const selectedProduct =
+            urlParams.get("product");
+
+
+        const product =
+            products[selectedProduct] ||
+            { name: "", price: 0, category: "", description: "" };
+        const productImages = [];
+        const mainProductImage =
+            document.querySelector("#product-main-image");
+        const productImageFallback =
+            document.querySelector("#product-image-fallback");
+        const productThumbnails =
+            document.querySelector("#product-thumbnails");
+        const productStatus =
+            document.querySelector("#product-status");
+        const productStatusLink =
+            document.querySelector("#product-status-link");
+        const productBreadcrumbName =
+            document.querySelector("#product-breadcrumb-name");
+        const productStockDisplay =
+            document.querySelector("#product-stock");
+        const addProductButton =
+            document.querySelector("#product-add-cart");
+        const buyNowButton =
+            document.querySelector("#product-buy-now");
+        const productDetailWishlist =
+            document.querySelector(".product-detail-wishlist");
+
+        async function loadDatabaseProduct() {
+            if (!selectedProduct) {
+                productStatus.textContent =
+                    "Choose a product from the shop to view its details.";
+                productStatus.hidden = false;
+                productStatusLink.hidden = false;
+                productImageFallback.textContent = "Select a product";
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `/api/products/${encodeURIComponent(selectedProduct)}/`,
+                );
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        productStatus.textContent =
+                            "We couldn't find that product. It may no longer be available.";
+                        productStatusLink.hidden = false;
+                        productImageFallback.textContent = "Product unavailable";
+                        return;
+                    }
+                    throw new Error(`Product API returned ${response.status}.`);
+                }
+
+                const result = await response.json();
+                const apiProduct = result.product;
+                if (!apiProduct) {
+                    productStatus.textContent =
+                        "We couldn't find that product. It may no longer be available.";
+                    productStatusLink.hidden = false;
+                    productImageFallback.textContent = "Product unavailable";
+                    return;
+                }
+
+                const hasPrice =
+                    apiProduct.price !== null &&
+                    apiProduct.price !== undefined &&
+                    apiProduct.price !== "";
+                const apiPrice = hasPrice ? Number(apiProduct.price) : null;
+                productStock = Math.max(0, Number(apiProduct.stock) || 0);
+                const apiImage = apiProduct.image || "";
+                const categoryLabel = String(apiProduct.category || "Product")
+                    .replace(/[-_]/g, " ")
+                    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+                productInfo.dataset.productId = String(apiProduct.id);
+                productInfo.dataset.productSlug = apiProduct.slug;
+                productInfo.dataset.productName = apiProduct.name;
+                productInfo.dataset.productPrice =
+                    apiPrice === null ? "" : String(apiPrice);
+                productInfo.dataset.productCategory = categoryLabel;
+                productInfo.dataset.productImage = apiImage;
+
+                const apiCategory =
+                    productInfo.querySelector(".product-detail-category");
+                const apiTitle = productInfo.querySelector("h1");
+                const apiPriceDisplay =
+                    productInfo.querySelector(".product-detail-price");
+                const apiDescription =
+                    productInfo.querySelector(".product-detail-description");
+                const apiDescriptionDetail =
+                    productInfo.querySelector(".product-information-description");
+
+                if (apiCategory) apiCategory.textContent = categoryLabel;
+                if (apiTitle) apiTitle.textContent = apiProduct.name;
+                if (apiPriceDisplay) {
+                    apiPriceDisplay.textContent = formatProductPrice(apiProduct.price);
+                }
+                if (apiDescription) {
+                    apiDescription.textContent =
+                        apiProduct.description || "No description is available.";
+                }
+                if (apiDescriptionDetail) {
+                    apiDescriptionDetail.textContent =
+                        apiProduct.description || "No description is available.";
+                }
+                if (productBreadcrumbName) {
+                    productBreadcrumbName.textContent = apiProduct.name;
+                }
+                if (productStockDisplay) {
+                    productStockDisplay.textContent = productStock > 0
+                        ? `${productStock} available`
+                        : hasPrice
+                            ? "Out of stock"
+                            : "Stock details coming soon";
+                }
+                if (quantityDisplay) quantityDisplay.textContent = productQuantity;
+
+                if (apiImage && mainProductImage) {
+                    mainProductImage.src = apiImage;
+                    mainProductImage.alt = apiProduct.name;
+                    mainProductImage.hidden = false;
+                    productImageFallback.hidden = true;
+                } else {
+                    productImageFallback.textContent = categoryLabel;
+                    productImageFallback.hidden = false;
+                }
+
+                const canPurchase =
+                    apiPrice !== null &&
+                    Number.isFinite(apiPrice) &&
+                    productStock > 0;
+                if (addProductButton) addProductButton.disabled = !canPurchase;
+                if (buyNowButton) buyNowButton.disabled = !canPurchase;
+                if (productDetailWishlist) {
+                    productDetailWishlist.disabled = !hasPrice;
+                }
+                if (quantityMinus) quantityMinus.disabled = !canPurchase;
+                if (quantityPlus) quantityPlus.disabled = !canPurchase;
+                productInfo.hidden = false;
+                if (typeof updateWishlistButtons === "function") {
+                    updateWishlistButtons();
+                }
+                productStatus.textContent = canPurchase
+                    ? ""
+                    : hasPrice
+                        ? "This product is currently out of stock."
+                        : "Pricing is being added. Please check back soon.";
+                productStatus.hidden = canPurchase;
+                productStatusLink.hidden = canPurchase;
+            } catch (error) {
+                console.error("Unable to load database product:", error);
+                productStatus.textContent =
+                    "We couldn't load this product. Please try again later.";
+                productStatus.hidden = false;
+                productStatusLink.hidden = false;
+                productImageFallback.textContent = "Product details unavailable";
+            }
+        }
+
+        loadDatabaseProduct();
+
+        if (mainProductImage && productImages.length) {
+            mainProductImage.src = productImages[0];
+            mainProductImage.alt = product.name;
+            mainProductImage.hidden = false;
+            productImageFallback?.setAttribute("hidden", "");
+
+            productImages.forEach((image, index) => {
+                const thumbnail = document.createElement("button");
+                const thumbnailImage = document.createElement("img");
+
+                thumbnail.type = "button";
+                thumbnail.className = `product-thumbnail${index === 0 ? " active" : ""}`;
+                thumbnail.setAttribute("aria-label", `View ${product.name} image ${index + 1}`);
+                thumbnail.setAttribute("aria-pressed", index === 0 ? "true" : "false");
+                thumbnail.dataset.image = image;
+                thumbnailImage.src = image;
+                thumbnailImage.alt = "";
+                thumbnail.appendChild(thumbnailImage);
+                productThumbnails?.appendChild(thumbnail);
+            });
+        } else if (productImageFallback) {
+            productImageFallback.textContent = "Loading product…";
+        }
+
+        /* =========================================
+       DISPLAY SELECTED PRODUCT
+    ========================================= */
+
+        if (productInfo) {
+
+            productInfo.dataset.productId =
+                selectedProduct || "gold-plated-necklace";
+
+            productInfo.dataset.productName =
+                product.name;
+
+            productInfo.dataset.productPrice =
+                product.price;
+
+            productInfo.dataset.productCategory =
+                product.category;
+            productInfo.dataset.productImage =
+                productImages[0] || "";
+
+
+            const productCategory =
+                productInfo.querySelector(
+                    ".product-detail-category"
+                );
+
+
+            const productTitle =
+                productInfo.querySelector("h1");
+
+
+            const productPrice =
+                productInfo.querySelector(
+                    ".product-detail-price"
+                );
+
+
+            const productDescription =
+                productInfo.querySelector(
+                    ".product-detail-description"
+                );
+
+
+            if (productCategory) {
+
+                productCategory.textContent =
+                    product.category.toUpperCase();
+
+            }
+
+            productThumbnails?.addEventListener("click", (event) => {
+                const thumbnail = event.target instanceof Element
+                    ? event.target.closest(".product-thumbnail")
+                    : null;
+                if (!thumbnail || !mainProductImage || !productInfo) return;
+
+                mainProductImage.src = thumbnail.dataset.image;
+                productInfo.dataset.productImage = thumbnail.dataset.image;
+                productThumbnails.querySelectorAll(".product-thumbnail").forEach((button) => {
+                    const isActive = button === thumbnail;
+                    button.classList.toggle("active", isActive);
+                    button.setAttribute("aria-pressed", String(isActive));
+                });
+            });
+
+
+            if (productTitle) {
+
+                productTitle.textContent =
+                    product.name;
+
+            }
+
+
+            if (productPrice) {
+
+                productPrice.textContent =
+                    `₦${product.price.toLocaleString("en-NG")}`;
+
+            }
+
+
+            if (productDescription) {
+
+                productDescription.textContent =
+                    product.description;
+
+            }
+
+        }
+
+        addProductButton?.addEventListener(
+            "click",
+            () => {
+
+                if (!productInfo) return;
+
+
+                const product = {
+
+                    id:
+                        productInfo.dataset.productId,
+
+                    name:
+                        productInfo.dataset.productName,
+
+                    price:
+                        Number(
+                            productInfo.dataset.productPrice
+                        ),
+
+                    category:
+                        productInfo.dataset.productCategory,
+
+                    image:
+                        productInfo.dataset.productImage
+
+                };
+
+
+                for (
+                    let i = 0;
+                    i < productQuantity;
+                    i++
+                ) {
+
+                    if (
+                        typeof addToCart ===
+                        "function"
+                    ) {
+
+                        addToCart(product);
+
+                    }
+
+                }
+
+            }
+        );
+
+
+        /* =========================================
+           BUY NOW
+        ========================================== */
+
+        buyNowButton?.addEventListener(
+            "click",
+            () => {
+
+                if (!productInfo) return;
+
+
+                const product = {
+
+                    id:
+                        productInfo.dataset.productId,
+
+                    name:
+                        productInfo.dataset.productName,
+
+                    price:
+                        Number(
+                            productInfo.dataset.productPrice
+                        ),
+
+                    category:
+                        productInfo.dataset.productCategory,
+
+                    image:
+                        productInfo.dataset.productImage
+
+                };
+
+
+                for (
+                    let i = 0;
+                    i < productQuantity;
+                    i++
+                ) {
+
+                    if (
+                        typeof addToCart ===
+                        "function"
+                    ) {
+
+                        addToCart(product);
+
+                    }
+
+                }
+
+
+                window.location.href =
+                    "checkout.html";
+
+            }
+        );
+    </script>
+
+</body>
+
+</html>

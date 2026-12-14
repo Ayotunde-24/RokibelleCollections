@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete product{% endblock %}
+{% block content %}
+  <section class="panel form-panel"><p class="eyebrow">CATALOG</p><h1>Delete product</h1><p>Delete <strong>{{ product.name }}</strong>? Past order line items will be retained, but this product will no longer be available in the catalog.</p>
+    <form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Delete product</button><a class="button button-secondary" href="{% url 'dashboard:products' %}">Keep product</a></div></form>
+  </section>
+{% endblock %}

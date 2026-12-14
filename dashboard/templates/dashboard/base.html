@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Store management{% endblock %} | Rokibelle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <a class="dashboard-brand" href="{% url 'dashboard:home' %}">
+          <span>ROKIBELLE</span><small>STORE MANAGEMENT</small>
+        </a>
+        <nav class="dashboard-nav" aria-label="Store management">
+          <a href="{% url 'dashboard:home' %}">Overview</a>
+          <a href="{% url 'dashboard:products' %}">Products</a>
+          <a href="{% url 'dashboard:categories' %}">Categories</a>
+          <a href="{% url 'dashboard:orders' %}">Orders</a>
+          <a href="{% url 'dashboard:inventory' %}">Inventory</a>
+          <a href="{% url 'dashboard:delivery-settings' %}">Delivery settings</a>
+          <a href="{% url 'dashboard:customers' %}">Customers</a>
+          <a href="{% url 'dashboard:reports' %}">Reports</a>
+          <a href="{% url 'dashboard:settings' %}">Store settings</a>
+          {% if request.user.is_superuser %}
+            <a href="{% url 'dashboard:staff' %}">Staff accounts</a>
+          {% endif %}
+        </nav>
+        <div class="dashboard-sidebar-footer">
+          <a href="{% url 'dashboard:password_change' %}">Change password</a>
+          <form method="post" action="{% url 'dashboard:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Sign out</button>
+          </form>
+          <a href="/" target="_blank" rel="noopener">View storefront</a>
+        </div>
+      </aside>
+      <main class="dashboard-main">
+        <header class="dashboard-topbar">
+          <div>
+            <p class="eyebrow">ROKIBELLE COLLECTIONS</p>
+            <p class="dashboard-user">Signed in as {{ request.user.get_username }}</p>
+          </div>
+        </header>
+        {% if messages %}
+          <div class="dashboard-messages" aria-live="polite">
+            {% for message in messages %}
+              <p class="notice {{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

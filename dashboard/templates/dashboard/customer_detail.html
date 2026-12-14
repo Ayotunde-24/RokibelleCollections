@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ customer.full_name }}{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">CUSTOMER RECORD</p><h1>{{ customer.full_name }}</h1><p>Customer since {{ customer.created_at|date:"M j, Y" }}</p></div><a class="text-link" href="{% url 'dashboard:customers' %}">Back to customers</a></div>
+  <div class="detail-grid">
+    <section class="panel form-panel"><h2>Contact and delivery details</h2><form method="post">{% csrf_token %}{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button button-primary" type="submit">Save customer</button></form></section>
+    <section class="panel"><p class="eyebrow">PURCHASE HISTORY</p><h2>{{ orders|length }} order{{ orders|length|pluralize }}</h2>
+      <div class="table-wrap"><table><thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead><tbody>{% for order in orders %}<tr><td><a href="{% url 'dashboard:order-detail' order.pk %}">{{ order.order_number }}</a></td><td>{{ order.created_at|date:"M j, Y" }}</td><td>{{ order.get_status_display }}</td><td>₦{{ order.total|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4">No orders yet.</td></tr>{% endfor %}</tbody></table></div>
+    </section>
+  </div>
+{% endblock %}

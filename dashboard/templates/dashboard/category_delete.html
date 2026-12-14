@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete category{% endblock %}
+{% block content %}
+  <section class="panel form-panel"><p class="eyebrow">CATALOG ORGANISATION</p><h1>Delete {{ category.name }}?</h1><p>Categories containing products cannot be deleted. Move those products to another category first.</p><form method="post">{% csrf_token %}<div class="form-actions"><button class="button button-danger" type="submit">Delete category</button><a class="button button-secondary" href="{% url 'dashboard:categories' %}">Cancel</a></div></form></section>
+{% endblock %}

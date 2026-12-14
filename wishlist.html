@@ -1,0 +1,98 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Rokibelle wishlist">
+    <title>Wishlist | Rokibelle Collections</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="announcement-bar">
+        <span>✦</span>
+        <p data-store-announcement hidden></p>
+        <span>✦</span>
+    </div>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo">
+                <span>ROKIBELLE</span>
+                <small>COLLECTIONS</small>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="shop.html?category=jewelry">Jewelry</a>
+                <a href="shop.html?category=beauty">Beauty</a>
+                <a href="shop.html?category=fragrance">Fragrance</a>
+                <a href="shop.html?category=accessories">Accessories</a>
+            </div>
+            <div class="nav-actions">
+                <button
+                    class="nav-icon search-trigger"
+                    type="button"
+                    aria-label="Search"
+                >
+                    <span class="icon-search"></span>
+                </button>
+
+                <a
+                    href="wishlist.html"
+                    class="nav-icon"
+                    aria-label="Wishlist"
+                >
+                    <span class="icon-heart"></span>
+                </a>
+
+                <button
+                    class="nav-icon account-trigger"
+                    type="button"
+                    aria-label="Account"
+                >
+                    <span class="icon-user"></span>
+                </button>
+
+                <button
+                    class="nav-icon cart-trigger"
+                    type="button"
+                    aria-label="Shopping cart"
+                >
+                    <span class="icon-bag"></span>
+                    <span class="cart-count">0</span>
+                </button>
+
+                <button
+                    class="mobile-menu-button"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+        <div class="mobile-navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="shop.html?category=jewelry">Jewelry</a>
+            <a href="shop.html?category=beauty">Beauty</a>
+            <a href="shop.html?category=fragrance">Fragrance</a>
+            <a href="shop.html?category=accessories">Accessories</a>
+        </div>
+    </header>
+    <main class="wishlist-page">
+        <div class="wishlist-heading">
+            <p class="section-eyebrow">YOUR SAVED PIECES</p>
+            <h1>Wishlist</h1>
+        </div>
+
+        <section id="wishlist-items" class="wishlist-grid"></section>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

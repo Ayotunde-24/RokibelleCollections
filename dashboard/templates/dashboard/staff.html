@@ -1,0 +1,8 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Staff accounts{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h1>Staff accounts</h1><p>Only superusers can create or disable management accounts. Staff accounts cannot manage other users.</p></div><a class="button button-primary" href="{% url 'dashboard:staff-create' %}">Add staff</a></div>
+  <section class="panel"><div class="table-wrap"><table><thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    {% for staff in staff_members %}<tr><td>{{ staff.username }}</td><td>{{ staff.get_full_name|default:"—" }}</td><td>{{ staff.email|default:"—" }}</td><td>{% if staff.is_active %}Active{% else %}Disabled{% endif %}{% if staff.is_superuser %}<br><small>Owner administrator</small>{% endif %}</td><td>{% if not staff.is_superuser and staff.pk != request.user.pk %}<form method="post" action="{% url 'dashboard:staff-toggle' staff.pk %}">{% csrf_token %}<button class="button button-secondary button-small" type="submit">{% if staff.is_active %}Disable{% else %}Enable{% endif %}</button></form>{% else %}—{% endif %}</td></tr>{% endfor %}
+  </tbody></table></div></section>
+{% endblock %}

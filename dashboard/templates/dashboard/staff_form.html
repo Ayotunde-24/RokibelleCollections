@@ -1,0 +1,9 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Add staff{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h1>Add staff account</h1><p>The account will be able to manage the store, but not create other staff accounts.</p></div></div>
+  <section class="panel form-panel"><form method="post">{% csrf_token %}{% if form.non_field_errors %}<div class="notice error">{{ form.non_field_errors }}</div>{% endif %}
+    {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+    <div class="form-actions"><button class="button button-primary" type="submit">Create staff account</button><a class="button button-secondary" href="{% url 'dashboard:staff' %}">Cancel</a></div>
+  </form></section>
+{% endblock %}

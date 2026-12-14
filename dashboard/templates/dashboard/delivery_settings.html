@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delivery settings{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><p class="eyebrow">DELIVERY MANAGEMENT</p><h1>Delivery settings</h1><p>Only enabled states are available at checkout. The minimum applies to the item subtotal.</p></div></div>
+  <section class="panel form-panel">
+    <h2>Free delivery minimum</h2>
+    <p>Update the minimum order amount that qualifies for free delivery.</p>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="save_threshold" value="1">
+      <div class="form-field"><label for="{{ threshold_form.free_delivery_threshold.id_for_label }}">{{ threshold_form.free_delivery_threshold.label }}</label>{{ threshold_form.free_delivery_threshold }}{% for error in threshold_form.free_delivery_threshold.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+      <button class="button button-primary" type="submit">Save free-delivery minimum</button>
+    </form>
+  </section>
+  <section class="panel form-panel">
+    <h2>Add delivery area</h2>
+    <form method="post" class="form-grid">
+      {% csrf_token %}
+      {% for field in form %}<div class="form-field {% if field.field.widget.input_type == 'checkbox' %}checkbox-field{% endif %}">{% if field.field.widget.input_type == "checkbox" %}{{ field }}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+      <div class="form-actions"><button class="button button-primary" type="submit">Add delivery area</button></div>
+    </form>
+  </section>
+  <section class="panel"><div class="panel-heading"><div><p class="eyebrow">AVAILABLE DESTINATIONS</p><h2>Delivery fees</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>State / area</th><th>Fee</th><th>Checkout status</th><th>Actions</th></tr></thead><tbody>
+      {% for zone in zones %}<tr><td>{{ zone.state }}</td><td>₦{{ zone.fee|floatformat:2 }}</td><td>{% if zone.is_enabled %}Enabled{% else %}Disabled{% endif %}</td><td><div class="row-actions"><a class="button button-secondary button-small" href="{% url 'dashboard:delivery-zone-edit' zone.pk %}">Edit</a><form method="post" action="{% url 'dashboard:delivery-zone-delete' zone.pk %}">{% csrf_token %}<button class="button button-danger button-small" type="submit">Remove</button></form></div></td></tr>
+      {% empty %}<tr><td colspan="4" class="empty-state">No delivery areas configured.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </section>
+{% endblock %}
